@@ -163,70 +163,131 @@
   <div class="section-head reveal">
     <span class="eyebrow notranslate" translate="no">Ariya Aṭṭhaṅgika Magga</span>
     <h2 id="path-heading">The noble eightfold path</h2>
-    <p class="section-lede">Not eight sequential steps but eight factors trained together — select a spoke of the wheel to read it.</p>
+    <p class="section-lede">Not eight sequential steps but eight factors trained together — hover a petal to see its name, click to read it.</p>
   </div>
 
   <div class="wheel-wrap reveal">
-    <svg class="wheel-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <title id="wheelTitle">Dharma wheel with eight spokes representing the Noble Eightfold Path</title>
-      <circle class="wheel-ring" cx="200" cy="200" r="150"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="200" y2="50"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="306.1" y2="93.9"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="350" y2="200"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="306.1" y2="306.1"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="200" y2="350"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="93.9" y2="306.1"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="50" y2="200"/>
-      <line class="wheel-spoke" x1="200" y1="200" x2="93.9" y2="93.9"/>
-      <circle class="wheel-hub" cx="200" cy="200" r="46"/>
-      <text class="wheel-center notranslate" translate="no" x="200" y="196">MAJJHIMĀ</text>
-      <text class="wheel-center notranslate" translate="no" x="200" y="209">PAṬIPADĀ</text>
+    <div class="wheel-scene" id="wheelScene">
+      <div class="wheel-float" id="wheelFloat">
+        <div class="wheel-tilt" id="wheelTilt">
+          <svg class="wheel-svg chakra-svg" viewBox="0 0 400 400" aria-labelledby="wheelTitle">
+            <title id="wheelTitle">Eight-petaled wheel of the Noble Eightfold Path</title>
+            <defs>
+              <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(201,162,74,0.38)"/>
+                <stop offset="55%" stop-color="rgba(201,162,74,0.14)"/>
+                <stop offset="100%" stop-color="rgba(201,162,74,0)"/>
+              </radialGradient>
+            </defs>
+            <circle class="chakra-ring" cx="200" cy="200" r="186" fill="none"/>
+            <circle class="chakra-ring" cx="200" cy="200" r="176" fill="none"/>
+            <circle class="chakra-ring chakra-ring-dots" cx="200" cy="200" r="150" fill="none"/>
+            <g class="chakra-rays" aria-hidden="true">
+              <line x1="200" y1="160" x2="200" y2="152"/><line x1="220" y1="165.4" x2="224" y2="158.4"/><line x1="234.6" y1="180" x2="241.6" y2="176"/>
+              <line x1="240" y1="200" x2="248" y2="200"/><line x1="234.6" y1="220" x2="241.6" y2="224"/><line x1="220" y1="234.6" x2="224" y2="241.6"/>
+              <line x1="200" y1="240" x2="200" y2="248"/><line x1="180" y1="234.6" x2="176" y2="241.6"/><line x1="165.4" y1="220" x2="158.4" y2="224"/>
+              <line x1="160" y1="200" x2="152" y2="200"/><line x1="165.4" y1="180" x2="158.4" y2="176"/><line x1="180" y1="165.4" x2="176" y2="158.4"/>
+            </g>
 
-      <g class="wheel-node is-active" data-index="0" style="color:#c9a24a">
-        <circle cx="200" cy="50" r="24" stroke="currentColor"/>
-        <text x="200" y="53.5" fill="currentColor">View</text>
-      </g>
-      <g class="wheel-node" data-index="1" style="color:#c9a24a">
-        <circle cx="306.1" cy="93.9" r="24" stroke="currentColor"/>
-        <text x="306.1" y="97.4" fill="currentColor">Intent</text>
-      </g>
-      <g class="wheel-node" data-index="2" style="color:#8ba077">
-        <circle cx="350" cy="200" r="24" stroke="currentColor"/>
-        <text x="350" y="203.5" fill="currentColor">Speech</text>
-      </g>
-      <g class="wheel-node" data-index="3" style="color:#8ba077">
-        <circle cx="306.1" cy="306.1" r="24" stroke="currentColor"/>
-        <text x="306.1" y="309.6" fill="currentColor">Action</text>
-      </g>
-      <g class="wheel-node" data-index="4" style="color:#8ba077">
-        <circle cx="200" cy="350" r="24" stroke="currentColor"/>
-        <text x="200" y="353.5" fill="currentColor">Living</text>
-      </g>
-      <g class="wheel-node" data-index="5" style="color:#c98a95">
-        <circle cx="93.9" cy="306.1" r="24" stroke="currentColor"/>
-        <text x="93.9" y="309.6" fill="currentColor">Effort</text>
-      </g>
-      <g class="wheel-node" data-index="6" style="color:#c98a95">
-        <circle cx="50" cy="200" r="24" stroke="currentColor"/>
-        <text x="50" y="203.5" fill="currentColor">Mindful</text>
-      </g>
-      <g class="wheel-node" data-index="7" style="color:#c98a95">
-        <circle cx="93.9" cy="93.9" r="24" stroke="currentColor"/>
-        <text x="93.9" y="97.4" fill="currentColor">Focus</text>
-      </g>
-    </svg>
-    <div>
-      <div class="wheel-panel" id="wheelPanel" aria-live="polite">
-        <span class="group-tag" id="panelGroup" style="color:var(--gold);">Wisdom</span>
-        <div class="pali notranslate" id="panelPali" translate="no">sammā diṭṭhi</div>
-        <h3 id="panelTitle">Right view</h3>
-        <p id="panelDesc">Seeing experience clearly through the lens of the Four Noble Truths — understanding cause and effect rather than reacting to appearances.</p>
+    <g class="wheel-petal" data-index="0" role="button" tabindex="0" aria-pressed="false" aria-label="Right view">
+              <path class="chakra-petal" d="M192.6,142.5 Q167.5,97 200,68 Q232.5,97 207.4,142.5 Z"/>
+              <line class="chakra-spoke" x1="200" y1="150" x2="200" y2="74"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="200" y1="150" x2="200" y2="74"/>
+              <line class="chakra-flow" pathLength="100" x1="200" y1="150" x2="200" y2="74"/>
+              <circle class="chakra-aura" cx="200" cy="50" r="28"/>
+              <circle class="chakra-place" cx="200" cy="50" r="22"/>
+              <text class="chakra-label" x="200" y="54">View</text>
+            </g>
+    <g class="wheel-petal" data-index="1" role="button" tabindex="-1" aria-pressed="false" aria-label="Right intention">
+              <path class="chakra-petal" d="M235.4,154.1 Q249.9,104.2 293.3,106.7 Q295.8,150.1 245.9,164.6 Z"/>
+              <line class="chakra-spoke" x1="235.4" y1="164.6" x2="289.1" y2="110.9"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="235.4" y1="164.6" x2="289.1" y2="110.9"/>
+              <line class="chakra-flow" pathLength="100" x1="235.4" y1="164.6" x2="289.1" y2="110.9"/>
+              <circle class="chakra-aura" cx="306.1" cy="93.9" r="28"/>
+              <circle class="chakra-place" cx="306.1" cy="93.9" r="22"/>
+              <text class="chakra-label" x="306.1" y="97.9">Intent</text>
+            </g>
+    <g class="wheel-petal" data-index="2" role="button" tabindex="-1" aria-pressed="false" aria-label="Right speech">
+              <path class="chakra-petal" d="M257.5,192.6 Q303,167.5 332,200 Q303,232.5 257.5,207.4 Z"/>
+              <line class="chakra-spoke" x1="250" y1="200" x2="326" y2="200"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="250" y1="200" x2="326" y2="200"/>
+              <line class="chakra-flow" pathLength="100" x1="250" y1="200" x2="326" y2="200"/>
+              <circle class="chakra-aura" cx="350" cy="200" r="28"/>
+              <circle class="chakra-place" cx="350" cy="200" r="22"/>
+              <text class="chakra-label" x="350" y="204">Speech</text>
+            </g>
+    <g class="wheel-petal" data-index="3" role="button" tabindex="-1" aria-pressed="false" aria-label="Right action">
+              <path class="chakra-petal" d="M245.9,235.4 Q295.8,249.9 293.3,293.3 Q249.9,295.8 235.4,245.9 Z"/>
+              <line class="chakra-spoke" x1="235.4" y1="235.4" x2="289.1" y2="289.1"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="235.4" y1="235.4" x2="289.1" y2="289.1"/>
+              <line class="chakra-flow" pathLength="100" x1="235.4" y1="235.4" x2="289.1" y2="289.1"/>
+              <circle class="chakra-aura" cx="306.1" cy="306.1" r="28"/>
+              <circle class="chakra-place" cx="306.1" cy="306.1" r="22"/>
+              <text class="chakra-label" x="306.1" y="310.1">Action</text>
+            </g>
+    <g class="wheel-petal" data-index="4" role="button" tabindex="-1" aria-pressed="false" aria-label="Right livelihood">
+              <path class="chakra-petal" d="M207.4,257.5 Q232.5,303 200,332 Q167.5,303 192.6,257.5 Z"/>
+              <line class="chakra-spoke" x1="200" y1="250" x2="200" y2="326"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="200" y1="250" x2="200" y2="326"/>
+              <line class="chakra-flow" pathLength="100" x1="200" y1="250" x2="200" y2="326"/>
+              <circle class="chakra-aura" cx="200" cy="350" r="28"/>
+              <circle class="chakra-place" cx="200" cy="350" r="22"/>
+              <text class="chakra-label" x="200" y="354">Living</text>
+            </g>
+    <g class="wheel-petal" data-index="5" role="button" tabindex="-1" aria-pressed="false" aria-label="Right effort">
+              <path class="chakra-petal" d="M164.6,245.9 Q150.1,295.8 106.7,293.3 Q104.2,249.9 154.1,235.4 Z"/>
+              <line class="chakra-spoke" x1="164.6" y1="235.4" x2="110.9" y2="289.1"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="164.6" y1="235.4" x2="110.9" y2="289.1"/>
+              <line class="chakra-flow" pathLength="100" x1="164.6" y1="235.4" x2="110.9" y2="289.1"/>
+              <circle class="chakra-aura" cx="93.9" cy="306.1" r="28"/>
+              <circle class="chakra-place" cx="93.9" cy="306.1" r="22"/>
+              <text class="chakra-label" x="93.9" y="310.1">Effort</text>
+            </g>
+    <g class="wheel-petal" data-index="6" role="button" tabindex="-1" aria-pressed="false" aria-label="Right mindfulness">
+              <path class="chakra-petal" d="M142.5,207.4 Q97,232.5 68,200 Q97,167.5 142.5,192.6 Z"/>
+              <line class="chakra-spoke" x1="150" y1="200" x2="74" y2="200"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="150" y1="200" x2="74" y2="200"/>
+              <line class="chakra-flow" pathLength="100" x1="150" y1="200" x2="74" y2="200"/>
+              <circle class="chakra-aura" cx="50" cy="200" r="28"/>
+              <circle class="chakra-place" cx="50" cy="200" r="22"/>
+              <text class="chakra-label" x="50" y="204">Mindful</text>
+            </g>
+    <g class="wheel-petal" data-index="7" role="button" tabindex="-1" aria-pressed="false" aria-label="Right concentration">
+              <path class="chakra-petal" d="M154.1,164.6 Q104.2,150.1 106.7,106.7 Q150.1,104.2 164.6,154.1 Z"/>
+              <line class="chakra-spoke" x1="164.6" y1="164.6" x2="110.9" y2="110.9"/>
+              <line class="chakra-flow-trail" pathLength="100" x1="164.6" y1="164.6" x2="110.9" y2="110.9"/>
+              <line class="chakra-flow" pathLength="100" x1="164.6" y1="164.6" x2="110.9" y2="110.9"/>
+              <circle class="chakra-aura" cx="93.9" cy="93.9" r="28"/>
+              <circle class="chakra-place" cx="93.9" cy="93.9" r="22"/>
+              <text class="chakra-label" x="93.9" y="97.9">Focus</text>
+            </g>
+
+            <g class="chakra-core" aria-hidden="true">
+              <circle class="chakra-hub-glow" cx="200" cy="200" r="64" fill="url(#hubGlow)"/>
+              <circle class="chakra-hub" cx="200" cy="200" r="48"/>
+              <circle class="chakra-hub-inner" cx="200" cy="200" r="40"/>
+            </g>
+            <text class="wheel-center notranslate" translate="no" x="200" y="196">MAJJHIMĀ</text>
+            <text class="wheel-center notranslate" translate="no" x="200" y="209">PAṬIPADĀ</text>
+          </svg>
+        </div>
       </div>
-      <p class="wheel-hint" id="wheelHint">Select any spoke on the wheel, or a factor below</p>
+    </div>
+    <div class="wheel-panel-wrap">
+      <div class="wheel-panel" id="wheelPanel" aria-live="polite">
+        <p class="wheel-panel-prompt" id="panelPrompt">Hover a petal to see its name. Click to read the teaching.</p>
+        <div class="wheel-panel-body" id="panelBody" hidden>
+          <span class="group-tag" id="panelGroup" style="color:var(--gold);"></span>
+          <div class="pali notranslate" id="panelPali" translate="no"></div>
+          <h3 id="panelTitle"></h3>
+          <p id="panelDesc"></p>
+        </div>
+      </div>
+      <p class="wheel-hint" id="wheelHint">Or choose a factor below</p>
     </div>
   </div>
   <div class="path-chips" role="radiogroup" aria-labelledby="path-heading" aria-describedby="wheelHint">
-    <button type="button" role="radio" aria-checked="true" data-index="0">Right view</button>
+    <button type="button" role="radio" aria-checked="false" data-index="0">Right view</button>
     <button type="button" role="radio" aria-checked="false" data-index="1">Right intention</button>
     <button type="button" role="radio" aria-checked="false" data-index="2">Right speech</button>
     <button type="button" role="radio" aria-checked="false" data-index="3">Right action</button>

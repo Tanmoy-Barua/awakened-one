@@ -4,13 +4,21 @@
   var starsContainer = document.getElementById('stars');
   if (starsContainer) {
     var starCount = reduceMotion ? 0 : (window.innerWidth < 600 ? 40 : 80);
+    var fallCount = reduceMotion ? 0 : (window.innerWidth < 600 ? 4 : 8);
     for (var i = 0; i < starCount; i++) {
       var s = document.createElement('div');
-      s.className = 'star';
+      var isFalling = i < fallCount;
+      s.className = isFalling ? 'star star-fall' : 'star';
       s.style.left = Math.random() * 100 + '%';
-      s.style.top = Math.random() * 70 + '%';
-      s.style.animationDelay = Math.random() * 4 + 's';
-      s.style.width = s.style.height = Math.random() * 1.6 + 1 + 'px';
+      s.style.top = (isFalling ? Math.random() * 35 : Math.random() * 70) + '%';
+      if (isFalling) {
+        s.style.animationDuration = (2.5 + Math.random() * 2.5).toFixed(1) + 's';
+        s.style.animationDelay = (Math.random() * 12).toFixed(1) + 's';
+        s.style.width = s.style.height = (Math.random() * 1.2 + 2) + 'px';
+      } else {
+        s.style.animationDelay = Math.random() * 4 + 's';
+        s.style.width = s.style.height = Math.random() * 1.6 + 1 + 'px';
+      }
       starsContainer.appendChild(s);
     }
   }
@@ -111,10 +119,13 @@
     });
   }
 
-  var nodes = Array.prototype.slice.call(document.querySelectorAll('.wheel-node'));
+  var petals = Array.prototype.slice.call(document.querySelectorAll('.wheel-petal'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.path-chips [data-index]'));
-  if (!nodes.length && !chips.length) return;
+  if (!petals.length && !chips.length) return;
 
+  var panelEl = document.getElementById('wheelPanel');
+  var panelPrompt = document.getElementById('panelPrompt');
+  var panelBody = document.getElementById('panelBody');
   var panel = {
     group: document.getElementById('panelGroup'),
     pali: document.getElementById('panelPali'),
@@ -130,13 +141,22 @@
   function setActive(i, moveFocus) {
     var src = pathSource(i);
     if (!src) return;
+    if (panelEl) {
+      panelEl.classList.remove('is-updating');
+      void panelEl.offsetWidth;
+      panelEl.classList.add('is-updating', 'has-selection');
+    }
+    if (panelPrompt) panelPrompt.hidden = true;
+    if (panelBody) panelBody.hidden = false;
     panel.group.textContent = src.querySelector('.g').textContent;
     panel.group.style.color = src.getAttribute('data-color');
     panel.pali.textContent = src.querySelector('.notranslate').textContent;
     panel.title.textContent = src.querySelector('h3').textContent;
     panel.desc.textContent = src.querySelector('p').textContent;
-    nodes.forEach(function (n, idx) {
-      n.classList.toggle('is-active', idx === i);
+    petals.forEach(function (p, idx) {
+      p.classList.toggle('is-active', idx === i);
+      p.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+      p.setAttribute('tabindex', idx === i ? '0' : '-1');
     });
     chips.forEach(function (c, idx) {
       var on = idx === i;
@@ -146,12 +166,78 @@
     if (moveFocus && chips[i]) chips[i].focus();
   }
 
-  nodes.forEach(function (g, i) {
-    g.addEventListener('click', function () { setActive(i, false); });
+  function onPetalActivate(i) {
+    setActive(i, false);
+  }
+
+  petals.forEach(function (p, i) {
+    p.addEventListener('click', function () { onPetalActivate(i); });
+    p.addEventListener('keydown', function (ev) {
+      var next = i;
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        onPetalActivate(i);
+        return;
+      }
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        next = (i + 1) % petals.length;
+      } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        next = (i + petals.length - 1) % petals.length;
+      } else if (ev.key === 'Home') {
+        ev.preventDefault();
+        next = 0;
+      } else if (ev.key === 'End') {
+        ev.preventDefault();
+        next = petals.length - 1;
+      } else {
+        return;
+      }
+      petals.forEach(function (p, idx) {
+        p.setAttribute('tabindex', idx === next ? '0' : '-1');
+      });
+      petals[next].focus();
+    });
   });
 
+  var wheelScene = document.getElementById('wheelScene');
+  var wheelTilt = document.getElementById('wheelTilt');
+  var motionOff = reduceMotion || document.documentElement.classList.contains('a11y-motion');
+
+  if (wheelScene && wheelTilt && !motionOff) {
+    var targetX = 0;
+    var targetY = 0;
+    var currentX = 0;
+    var currentY = 0;
+
+    function animateTilt() {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      wheelTilt.style.transform =
+        'rotateX(' + (8 + currentY) + 'deg) rotateY(' + (-4 + currentX) + 'deg)';
+      requestAnimationFrame(animateTilt);
+    }
+
+    wheelScene.addEventListener('mousemove', function (e) {
+      var rect = wheelScene.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      targetX = x * 10;
+      targetY = -y * 8;
+    });
+
+    wheelScene.addEventListener('mouseleave', function () {
+      targetX = 0;
+      targetY = 0;
+    });
+
+    animateTilt();
+  }
+
   chips.forEach(function (btn, i) {
-    if (i !== 0) btn.setAttribute('tabindex', '-1');
+    btn.setAttribute('tabindex', i === 0 ? '0' : '-1');
+    btn.setAttribute('aria-checked', 'false');
     btn.addEventListener('click', function () { setActive(i, false); });
     btn.addEventListener('keydown', function (ev) {
       var next = i;

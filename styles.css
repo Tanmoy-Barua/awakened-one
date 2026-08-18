@@ -423,9 +423,35 @@
     border-radius:50%;
     animation:twinkle 4s ease-in-out infinite;
   }
+  .star-fall{
+    animation:starFall linear infinite;
+    border-radius:50%;
+    box-shadow:0 0 4px 1px rgba(236,231,216,0.35);
+  }
+  .star-fall::after{
+    content:"";
+    position:absolute;
+    right:100%;top:50%;
+    transform:translateY(-50%);
+    width:28px;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(236,231,216,0.55));
+    pointer-events:none;
+  }
   @keyframes twinkle{
     0%,100%{opacity:0.15;}
     50%{opacity:0.85;}
+  }
+  @keyframes starFall{
+    0%{
+      opacity:0;
+      transform:translate(0, -10px) rotate(-38deg);
+    }
+    8%{opacity:1;}
+    85%{opacity:0.7;}
+    100%{
+      opacity:0;
+      transform:translate(-90px, 160px) rotate(-38deg);
+    }
   }
   .moon-glow{
     position:absolute;
@@ -622,44 +648,222 @@
     gap:3rem;
     align-items:center;
   }
-  .wheel-svg{width:100%;height:auto;max-width:440px;margin:0 auto;display:block;}
-  .wheel-ring{fill:none;stroke:var(--rule);stroke-width:1;}
-  .wheel-hub{fill:none;stroke:var(--gold-dim);stroke-width:1;}
-  .wheel-spoke{stroke:var(--rule);stroke-width:1;}
-  .wheel-node{cursor:pointer;}
-  .wheel-node circle{
+  .wheel-scene{
+    position:relative;
+    perspective:1000px;
+    perspective-origin:50% 45%;
+    min-height:min(420px, 90vw);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .wheel-float{
+    width:100%;
+    max-width:440px;
+    transform-style:preserve-3d;
+    animation:wheelFloat3d 10s ease-in-out infinite;
+  }
+  .wheel-tilt{
+    transform-style:preserve-3d;
+    will-change:transform;
+    transform:rotateX(8deg) rotateY(-4deg);
+  }
+  .wheel-panel-wrap{
+    perspective:none;
+  }
+  .wheel-wrap.in .wheel-panel-wrap{
+    animation:none;
+  }
+  .wheel-svg,
+  .chakra-svg{
+    width:100%;
+    height:auto;
+    display:block;
+    overflow:visible;
+    transform:translateZ(16px);
+  }
+  .chakra-ring{
+    stroke:rgba(201,162,74,0.32);
+    stroke-width:0.8;
+  }
+  .chakra-ring-dots{
+    stroke-dasharray:1.6 10.8;
+    stroke-width:1.4;
+    stroke:rgba(201,162,74,0.5);
+  }
+  .chakra-rays line{
+    stroke:rgba(201,162,74,0.4);
+    stroke-width:0.7;
+  }
+  .chakra-hub-glow{
+    animation:hubLight 3.4s ease-in-out infinite;
+  }
+  .chakra-hub{
     fill:var(--bg);
+    stroke:var(--gold);
+    stroke-width:1.8;
+    filter:drop-shadow(0 0 12px rgba(201,162,74,0.7));
+  }
+  .chakra-hub-inner{
+    fill:none;
+    stroke:var(--gold-2);
     stroke-width:1.15;
-    transition:stroke-width .25s ease, fill .25s ease, filter .25s ease, opacity .25s ease;
-    opacity:0.72;
   }
-  .wheel-node.is-active circle{
-    stroke-width:2.4;
-    fill:var(--bg-3);
+  .chakra-spoke{
+    stroke:rgba(201,162,74,0.32);
+    stroke-width:0.8;
+    pointer-events:none;
+  }
+  .wheel-petal{
+    cursor:pointer;
+    outline:none;
+  }
+  .chakra-petal{
+    fill:rgba(201,162,74,0.05);
+    stroke:rgba(201,162,74,0.42);
+    stroke-width:1;
+    stroke-linejoin:round;
+    transition:fill 1.4s ease, stroke 1.4s ease, filter 1.4s ease;
+  }
+  .chakra-aura{
+    fill:rgba(201,162,74,0.55);
+    stroke:none;
+    opacity:0;
+    pointer-events:none;
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  .chakra-place{
+    fill:var(--bg);
+    stroke:rgba(201,162,74,0.65);
+    stroke-width:1.15;
+    transition:stroke 1.6s ease, fill 1.6s ease, filter 1.6s ease, stroke-width 1.6s ease;
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  .chakra-flow-trail,
+  .chakra-flow{
+    fill:none;
+    stroke-linecap:round;
+    pointer-events:none;
+    opacity:0;
+  }
+  .chakra-flow-trail{
+    stroke:rgba(201,162,74,0.55);
+    stroke-width:1.7;
+    stroke-dasharray:100;
+    stroke-dashoffset:100;
+  }
+  .chakra-flow{
+    stroke:var(--gold-2);
+    stroke-width:2.8;
+    stroke-dasharray:16 100;
+    stroke-dashoffset:16;
+    filter:drop-shadow(0 0 8px rgba(201,162,74,1));
+  }
+  .wheel-petal:hover .chakra-petal,
+  .wheel-petal:focus-visible .chakra-petal,
+  .wheel-petal.is-active .chakra-petal{
+    fill:rgba(201,162,74,0.18);
+    stroke:var(--gold);
+    filter:drop-shadow(0 0 8px rgba(201,162,74,0.55));
+  }
+  .wheel-petal:hover .chakra-flow-trail,
+  .wheel-petal:focus-visible .chakra-flow-trail,
+  .wheel-petal.is-active .chakra-flow-trail{
     opacity:1;
-    filter:drop-shadow(0 0 7px currentColor);
+    animation:flowTrail 2.2s ease-in-out forwards;
   }
-  .wheel-node:focus{outline:none;}
-  .wheel-node:focus-visible circle{
+  .wheel-petal:hover .chakra-flow,
+  .wheel-petal:focus-visible .chakra-flow,
+  .wheel-petal.is-active .chakra-flow{
     opacity:1;
-    filter:drop-shadow(0 0 6px currentColor);
+    animation:flowHead 2.2s ease-in-out forwards;
   }
-  .wheel-node text{
+  .wheel-petal:hover .chakra-aura,
+  .wheel-petal:focus-visible .chakra-aura{
+    animation:powerUp 2.2s ease-in-out 2s forwards;
+  }
+  .wheel-petal:hover .chakra-place,
+  .wheel-petal:focus-visible .chakra-place{
+    animation:placePower 1.8s ease 2s forwards;
+  }
+  .wheel-petal:focus{outline:none;}
+  .wheel-petal.is-active .chakra-petal{
+    fill:rgba(201,162,74,0.22);
+    stroke:var(--gold-2);
+    filter:drop-shadow(0 0 10px rgba(201,162,74,0.6));
+  }
+  .wheel-petal.is-active .chakra-aura{
+    animation:powerUp 2.2s ease-in-out 2s forwards, powerPulse 3.8s ease-in-out 4.2s infinite;
+  }
+  .wheel-petal.is-active .chakra-place{
+    animation:placePower 1.8s ease 2s forwards;
+  }
+  .wheel-petal.is-active .chakra-spoke{
+    stroke:rgba(201,162,74,0.7);
+  }
+  .chakra-label{
     font-family:var(--mono);
     font-size:9px;
     font-weight:500;
+    fill:var(--gold-2);
     text-anchor:middle;
     pointer-events:none;
+    opacity:0;
+    transition:opacity .6s ease, fill .6s ease;
   }
-  .wheel-node.is-active text{opacity:1;}
-  .wheel-node:not(.is-active) text{opacity:0.8;}
+  .wheel-petal:hover .chakra-label,
+  .wheel-petal:focus-visible .chakra-label,
+  .wheel-petal.is-active .chakra-label{
+    opacity:1;
+    fill:#1a1408;
+    transition-delay:2s;
+  }
+  @keyframes flowTrail{
+    from{stroke-dashoffset:100;}
+    to{stroke-dashoffset:0;}
+  }
+  @keyframes flowHead{
+    from{stroke-dashoffset:16;}
+    to{stroke-dashoffset:-100;}
+  }
+  @keyframes placePower{
+    0%{
+      fill:var(--bg);
+      stroke:rgba(201,162,74,0.65);
+      stroke-width:1.15;
+      filter:drop-shadow(0 0 0 rgba(201,162,74,0));
+    }
+    100%{
+      fill:var(--gold-2);
+      stroke:var(--gold);
+      stroke-width:2.4;
+      filter:drop-shadow(0 0 18px rgba(201,162,74,1));
+    }
+  }
+  @keyframes powerUp{
+    0%{opacity:0;transform:scale(0.55);}
+    70%{opacity:0.9;transform:scale(1.22);}
+    100%{opacity:0.75;transform:scale(1.16);}
+  }
+  @keyframes powerPulse{
+    0%,100%{opacity:0.55;transform:scale(1.1);}
+    50%{opacity:0.95;transform:scale(1.28);}
+  }
   .wheel-center{
     font-family:var(--mono);
-    font-size:9px;
+    font-size:8.5px;
     letter-spacing:1px;
-    fill:var(--ink-dim);
+    fill:var(--gold-2);
     text-anchor:middle;
+    filter:drop-shadow(0 0 5px rgba(201,162,74,0.55));
   }
+  @keyframes hubLight{
+    0%,100%{opacity:0.7;}
+    50%{opacity:1;}
+  }
+  .no-js .chakra-label{opacity:1;}
   .wheel-panel{
     background:var(--bg-2);
     border:1px solid var(--rule);
@@ -668,6 +872,39 @@
     display:flex;
     flex-direction:column;
     justify-content:center;
+    transition:border-color .4s ease, box-shadow .4s ease;
+    transform:none;
+  }
+  .wheel-panel.has-selection{
+    border-color:rgba(201,162,74,0.4);
+    box-shadow:0 0 28px rgba(201,162,74,0.1);
+  }
+  .wheel-panel-prompt{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--ink-faint);
+    font-size:1.05rem;
+    text-align:center;
+    margin:0;
+  }
+  .wheel-panel-body[hidden]{display:none;}
+  .wheel-panel.is-updating .group-tag,
+  .wheel-panel.is-updating .pali,
+  .wheel-panel.is-updating h3,
+  .wheel-panel.is-updating p{
+    animation:panelIn .45s ease;
+  }
+  @keyframes panelIn{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes wheelFloat3d{
+    0%,100%{transform:rotateX(6deg) rotateY(-5deg);}
+    50%{transform:rotateX(9deg) rotateY(4deg);}
+  }
+  @keyframes panelFloat3d{
+    0%,100%{transform:none;}
+    50%{transform:none;}
   }
   .wheel-panel .group-tag{
     font-family:var(--mono);
@@ -982,11 +1219,13 @@
   @media (max-width:860px){
     .truths-grid{grid-template-columns:repeat(2,1fr);}
     .wheel-wrap{grid-template-columns:1fr;gap:1.6rem;}
+    .wheel-scene{perspective:800px;min-height:min(380px, 88vw);}
+    .wheel-float{animation-duration:11s;}
+    .wheel-panel{transform:none;min-height:0;}
+    .wheel-svg{max-width:min(440px, 92vw);}
     .sutta-grid{grid-template-columns:1fr;}
     .abhi-grid{grid-template-columns:1fr;}
     .glossary-grid{grid-template-columns:repeat(2,1fr);}
-    .wheel-svg{max-width:min(440px, 92vw);}
-    .wheel-panel{min-height:0;}
     .section-head{margin-bottom:2.8rem;}
   }
   @media (max-width:720px){
@@ -1090,6 +1329,42 @@
     html{scroll-behavior:auto;}
     .star{animation:none;opacity:0.45;}
     .scroll-line{animation:none;}
+    .wheel-ring,
+    .wheel-spoke,
+    .chakra-spoke{stroke-dashoffset:0;animation:none !important;}
+    .wheel-node,
+    .wheel-petal,
+    .wheel-center,
+    .chakra-ring,
+    .chakra-hub,
+    .chakra-hub-inner,
+    .chakra-hub-glow{opacity:1 !important;transform:none !important;animation:none !important;}
+    .wheel-float,
+    .wheel-panel-wrap{animation:none !important;}
+    .wheel-tilt{transform:none !important;}
+    .wheel-panel{transform:none !important;}
+    .chakra-label{opacity:1;}
+    .chakra-flow,
+    .chakra-flow-trail{
+      animation:none !important;
+      opacity:1 !important;
+      stroke-dashoffset:0 !important;
+    }
+    .wheel-petal:hover .chakra-place,
+    .wheel-petal.is-active .chakra-place{
+      animation:none !important;
+      fill:var(--gold-2);
+      stroke:var(--gold);
+    }
+    .wheel-petal:hover .chakra-label,
+    .wheel-petal.is-active .chakra-label{
+      transition-delay:0s !important;
+    }
+    .wheel-petal:hover .chakra-aura,
+    .wheel-petal.is-active .chakra-aura{
+      opacity:0.85;
+      transform:scale(1.2);
+    }
     .hero-figure,
     .hero-eyebrow,
     h1.hero-title,
@@ -1361,6 +1636,23 @@
     opacity:1 !important;
     transform:none !important;
   }
+  html.a11y-motion .wheel-ring,
+  html.a11y-motion .wheel-spoke{stroke-dashoffset:0 !important;}
+  html.a11y-motion .wheel-node,
+  html.a11y-motion .wheel-petal,
+  html.a11y-motion .wheel-center,
+  html.a11y-motion .chakra-ring,
+  html.a11y-motion .chakra-hub,
+  html.a11y-motion .chakra-hub-inner{opacity:1 !important;transform:none !important;}
+  html.a11y-motion .chakra-label{opacity:1 !important;}
+  html.a11y-motion .wheel-orbit,
+  html.a11y-motion .wheel-ring-glow{display:none !important;}
+  html.a11y-motion .wheel-float,
+  html.a11y-motion .wheel-panel-wrap{animation:none !important;}
+  html.a11y-motion .wheel-tilt{transform:none !important;}
+  html.a11y-motion .wheel-panel{transform:none !important;}
+  html.a11y-motion .wheel-shadow,
+  html.a11y-motion .wheel-depth-ring{display:none !important;}
   html.a11y-links a{
     text-decoration:underline;
     text-underline-offset:0.2em;
